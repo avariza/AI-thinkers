@@ -126,8 +126,8 @@ cd AI-thinkers
 
 3. **Run the setup script** (recommended)
 ```bash
-chmod +x setup.sh
-./setup.sh
+chmod +x scripts/setup.sh
+./scripts/setup.sh
 ```
 
 Or manually:
@@ -198,16 +198,16 @@ The web interface provides:
 **Automated Testing:**
 ```bash
 # Run full test suite (includes 30s wait)
-./test_circuit.sh
+./scripts/test_circuit.sh
 
 # Or use Python script
-python test_circuit.py                # Full test
-python test_circuit.py --quick        # Skip timeout wait
-python test_circuit.py --interactive  # Interactive mode
+python scripts/test_circuit.py                # Full test
+python scripts/test_circuit.py --quick        # Skip timeout wait
+python scripts/test_circuit.py --interactive  # Interactive mode
 ```
 
 **Manual Testing:**
-See `QUICK_TESTS.md` for quick curl commands or `CIRCUIT_BREAKER_TESTS.md` for comprehensive testing guide.
+See `scripts/QUICK_TESTS.md` for quick curl commands or `scripts/CIRCUIT_BREAKER_TESTS.md` for comprehensive testing guide.
 
 ---
 
@@ -240,14 +240,7 @@ AI-thinkers/
 ├── config.py                   # Configuration settings
 ├── pyproject.toml              # Project config & dependencies (uv)
 ├── env_template.txt            # Environment template
-├── setup.sh                    # Automated setup with uv
 ├── README.md                   # This file
-├── DEMO_SCRIPT.md              # 5-minute demo guide
-│
-├── test_circuit.sh             # ⚡ Bash test script (automated)
-├── test_circuit.py             # ⚡ Python test script (automated)
-├── CIRCUIT_BREAKER_TESTS.md    # 📖 Comprehensive testing guide
-├── QUICK_TESTS.md              # 📖 Quick test reference
 │
 ├── agents/                     # Agent implementations
 │   ├── __init__.py
@@ -260,6 +253,18 @@ AI-thinkers/
 │   ├── circuit_breaker.py      # Circuit breaker pattern
 │   ├── hallucination_detector.py # Detection engine
 │   └── models.py               # Data models
+│
+├── scripts/                    # Scripts and documentation
+│   ├── setup.sh                # Automated setup with uv
+│   ├── test_circuit.sh         # ⚡ Bash test script (automated)
+│   ├── test_circuit.py         # ⚡ Python test script (automated)
+│   ├── CIRCUIT_BREAKER_TESTS.md # 📖 Comprehensive testing guide
+│   ├── QUICK_TESTS.md          # 📖 Quick test reference
+│   ├── DEMO_SCRIPT.md          # 🎤 5-minute demo guide
+│   ├── QUICK_START.md          # 🚀 Quick start guide
+│   ├── PRESENTATION_TIPS.md    # 🎯 Presentation tips
+│   ├── PROJECT_SUMMARY.md      # 📋 Project summary
+│   └── TESTING_SUMMARY.md      # ✅ Testing summary
 │
 └── static/                     # Web interface
     ├── index.html              # Dashboard UI
