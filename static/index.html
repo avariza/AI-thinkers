@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Ops Circuit Breaker - Live Demo</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>🔌 AI Ops Circuit Breaker</h1>
+            <p class="subtitle">Multi-Agent System for Reliable AI Operations</p>
+        </header>
+
+        <!-- Circuit Breaker Status -->
+        <div class="status-panel">
+            <div class="status-card">
+                <div class="status-indicator" id="circuit-indicator"></div>
+                <div class="status-content">
+                    <h3>Circuit State</h3>
+                    <div class="status-value" id="circuit-state">CLOSED</div>
+                </div>
+            </div>
+            <div class="status-card">
+                <div class="status-icon">📊</div>
+                <div class="status-content">
+                    <h3>Total Requests</h3>
+                    <div class="status-value" id="total-requests">0</div>
+                </div>
+            </div>
+            <div class="status-card">
+                <div class="status-icon">⚠️</div>
+                <div class="status-content">
+                    <h3>Hallucinations</h3>
+                    <div class="status-value" id="hallucinations">0</div>
+                </div>
+            </div>
+            <div class="status-card">
+                <div class="status-icon">🔄</div>
+                <div class="status-content">
+                    <h3>Fallbacks</h3>
+                    <div class="status-value" id="fallbacks">0</div>
+                </div>
+            </div>
+            <div class="status-card">
+                <div class="status-icon">⚡</div>
+                <div class="status-content">
+                    <h3>Avg Latency</h3>
+                    <div class="status-value" id="latency">0ms</div>
+                </div>
+            </div>
+            <div class="status-card">
+                <div class="status-icon">✅</div>
+                <div class="status-content">
+                    <h3>Uptime</h3>
+                    <div class="status-value" id="uptime">100%</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Grid -->
+        <div class="main-grid">
+            <!-- Input Section -->
+            <div class="panel input-panel">
+                <h2>🎯 Test the System</h2>
+                <form id="prompt-form">
+                    <div class="form-group">
+                        <label for="prompt">Enter a prompt:</label>
+                        <textarea 
+                            id="prompt" 
+                            name="prompt" 
+                            rows="3" 
+                            placeholder="e.g., 'Explain quantum computing in simple terms'"
+                            required
+                        ></textarea>
+                    </div>
+                    <div class="button-group">
+                        <button type="submit" class="btn btn-primary">
+                            ▶️ Send Request
+                        </button>
+                        <button type="button" class="btn btn-secondary" id="trigger-hallucination">
+                            💥 Trigger Hallucination
+                        </button>
+                        <button type="button" class="btn btn-danger" id="reset-circuit">
+                            🔄 Reset Circuit
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Response Display -->
+                <div class="response-container" id="response-container" style="display: none;">
+                    <h3>Response:</h3>
+                    <div class="response-text" id="response-text"></div>
+                    <div class="response-meta">
+                        <span class="badge" id="model-badge"></span>
+                        <span class="badge" id="latency-badge"></span>
+                        <span class="badge" id="hallucination-badge"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Agent Logs -->
+            <div class="panel logs-panel">
+                <h2>📝 Agent Logs (Real-time)</h2>
+                <div class="logs-container" id="logs-container">
+                    <div class="log-entry log-info">
+                        <span class="log-time">--:--:--</span>
+                        <span class="log-agent">[SYSTEM]</span>
+                        <span class="log-message">Waiting for requests...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Architecture Diagram -->
+        <div class="panel architecture-panel">
+            <h2>🏗️ System Architecture</h2>
+            <div class="architecture-diagram">
+                <div class="arch-component">
+                    <div class="arch-box router">Router Agent</div>
+                    <div class="arch-label">Orchestrates requests</div>
+                </div>
+                <div class="arch-arrow">→</div>
+                <div class="arch-component">
+                    <div class="arch-box monitor">Health Monitor</div>
+                    <div class="arch-label">Calls primary model</div>
+                </div>
+                <div class="arch-arrow">→</div>
+                <div class="arch-component">
+                    <div class="arch-box detector">Hallucination Detector</div>
+                    <div class="arch-label">Validates response</div>
+                </div>
+                <div class="arch-arrow">→</div>
+                <div class="arch-component">
+                    <div class="arch-box fallback">Fallback Agent</div>
+                    <div class="arch-label">Backup model</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>Demo for AI Tinkerers Montreal 🍁</p>
+        </footer>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
+
